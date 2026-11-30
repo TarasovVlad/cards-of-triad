@@ -60,10 +60,4 @@
 .card--appear {
   animation: card-appear 0.3s backwards;
 }
-/* Для тех, у кого в системе отключены анимации */
-@media (prefers-reduced-motion: reduce) {
-* {
-  animation-duration: 1ms !important;
-  animation-delay: 0s !important;
-}
-}
+
