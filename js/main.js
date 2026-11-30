@@ -7,6 +7,8 @@ const playButton = document.querySelector('#play-button')
 const restartButton = document.querySelector('#restart-button')
 const menuButton = document.querySelector('#menu-button')
 const endTurnButton = document.querySelector('#end-turn-button')
+const rulesButton = document.querySelector('#rules-button')
+const rulesDialog = document.querySelector('#rules-dialog')
 
 const render = () => {
   const state = getState()
@@ -37,6 +39,7 @@ const startNewGame = () => {
 playButton.addEventListener('click', startNewGame)
 restartButton.addEventListener('click', startNewGame)
 menuButton.addEventListener('click', () => showScreen('menu'))
+rulesButton.addEventListener('click', () => rulesDialog.showModal())
 endTurnButton.addEventListener('click', () => {
   endTurn()
   render()

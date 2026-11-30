@@ -169,3 +169,28 @@ body {
 .mobs {
   flex: 1;
 }
+
+/* ===== Окно правил ===== */
+.rules {
+  max-width: 560px;
+  margin: auto;
+  padding: 28px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.rules::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+.rules__title {
+  margin-bottom: var(--gap);
+}
+.rules__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: var(--gap);
+  padding-left: 20px;
+  line-height: 1.4;
+}
