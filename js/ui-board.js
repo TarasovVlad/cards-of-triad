@@ -1,6 +1,6 @@
 import { config, elements } from './config.js'
 import { waves } from './mobs.js'
-import { createElement } from './dom.js'
+import { createElement, playAnimation } from './dom.js'
 
 const mobsElement = document.querySelector('#mobs')
 const queueElement = document.querySelector('#mob-queue')
@@ -92,3 +92,12 @@ export const renderTriad = (state) => {
 
   triadElement.replaceChildren(createElement('span', 'triad__label', 'Триада'), ...slots)
 }
+
+export const animateMobHit = (mobId, attackResult) => {
+  const mobElement = mobsElement.querySelector(`[data-id="${mobId}"]`)
+  const animationClass = attackResult.isKilled ? 'mob--dying' : 'mob--hit'
+  mobElement.append(createElement('span', 'damage-number', `−${attackResult.damage}`))
+  return playAnimation(mobElement, animationClass)
+}
+
+export const animatePlayerHit = () => playAnimation(hud.health.parentElement, 'hud__item--hit')

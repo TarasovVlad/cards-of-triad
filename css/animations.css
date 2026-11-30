@@ -1,0 +1,69 @@
+/* Анимации: удар, смерть моба, появление карт. */
+@keyframes shake {
+  0%,
+  100% {
+  transform: translateX(0);
+  }
+  25% {
+  ransform: translateX(-6px);
+  }
+  75% {
+  transform: translateX(6px);
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+@keyframes float-up {
+  from {
+  opacity: 1;
+  transform: translate(-50%, 0);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, -40px);
+    }
+}
+@keyframes flash {
+  50% {
+    background: var(--color-fire);
+  }
+}
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+.mob--hit {
+  animation: shake 0.4s;
+}
+.mob--dying {
+  animation: fade-out 0.4s forwards;
+}
+.damage-number {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--color-fire);
+  pointer-events: none;
+  animation: float-up 0.4s forwards;
+}
+.hud__item--hit {
+  animation: flash 0.4s;
+}
+.card--appear {
+  animation: card-appear 0.3s backwards;
+}
+/* Для тех, у кого в системе отключены анимации */
+@media (prefers-reduced-motion: reduce) {
+* {
+  animation-duration: 1ms !important;
+  animation-delay: 0s !important;
+}
+}

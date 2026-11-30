@@ -1,6 +1,6 @@
 import { showScreen, showResult } from './screens.js'
 import { startGame, getState, useCard, attackMob, getDamagePreview, endTurn } from './game.js'
-import { renderHud, renderMobs, renderQueue, renderTriad, onMobClick } from './ui-board.js'
+import { renderHud, renderMobs, renderQueue, renderTriad, onMobClick, animateMobHit, animatePlayerHit } from './ui-board.js'
 import { renderHand, onCardClick } from './ui-cards.js'
 
 const playButton = document.querySelector('#play-button')
@@ -41,18 +41,26 @@ restartButton.addEventListener('click', startNewGame)
 menuButton.addEventListener('click', () => showScreen('menu'))
 rulesButton.addEventListener('click', () => rulesDialog.showModal())
 endTurnButton.addEventListener('click', () => {
-  endTurn()
+  const turnResult = endTurn()
   render()
   finishGameIfOver()
+  if (turnResult.takenDamage > 0) {
+    animatePlayerHit()
+  }
 })
+
 
 onCardClick((cardId) => {
   useCard(cardId)
   render()
 })
 
-onMobClick((mobId) => {
-  attackMob(mobId)
+onMobClick(async (mobId) => {
+  const attackResult = attackMob(mobId)
+  if (attackResult) {
+    await animateMobHit(mobId, attackResult)
+  }
   render()
   finishGameIfOver()
 })
+

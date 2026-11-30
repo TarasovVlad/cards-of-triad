@@ -5,6 +5,9 @@ import { isTriadMove } from './rules.js'
 
 const handElement = document.querySelector('#hand')
 
+const appearDelay = 0.07
+let lastRenderedTurn = 0
+
 const createCardElement = (card, state) => {
   const cardElement = createElement('button', 'card')
   cardElement.type = 'button'
@@ -27,9 +30,23 @@ const createCardElement = (card, state) => {
 }
 
 export const renderHand = (state) => {
-  const cardElements = state.deck.hand.map((card) => createCardElement(card, state))
+  const isNewTurn = state.turn !== lastRenderedTurn
+  lastRenderedTurn = state.turn
+
+  const cardElements = state.deck.hand.map((card, index) => {
+    const cardElement = createCardElement(card, state)
+
+    if (isNewTurn) {
+      cardElement.classList.add('card--appear')
+      cardElement.style.animationDelay = `${index * appearDelay}s`
+    }
+
+    return cardElement
+  })
+
   handElement.replaceChildren(...cardElements)
 }
+
 
 export const onCardClick = (handler) => {
   handElement.addEventListener('click', (event) => {
