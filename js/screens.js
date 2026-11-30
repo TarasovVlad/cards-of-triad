@@ -4,6 +4,8 @@ const activeClass = 'screen--active'
 
 const resultTitle = document.querySelector('#result-title')
 const resultText = document.querySelector('#result-text')
+const menuStats = document.querySelector('#menu-stats')
+const resultStats = document.querySelector('#result-stats')
 
 const screens = {
   menu: document.querySelector('#menu-screen'),
@@ -29,4 +31,14 @@ export const showResult = (state) => {
   }
 
   showScreen('result')
+}
+
+
+export const renderStats = (stats) => {
+  const bestResult = stats.bestTurns === null ? '—' : `${stats.bestTurns} ходов`
+
+  const statsText = `Партий: ${stats.games} · Побед: ${stats.wins} · Лучшая победа: ${bestResult}`
+
+  menuStats.textContent = statsText
+  resultStats.textContent = statsText
 }

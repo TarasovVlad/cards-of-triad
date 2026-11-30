@@ -1,4 +1,5 @@
-import { showScreen, showResult } from './screens.js'
+import { showScreen, showResult, renderStats } from './screens.js'
+import { loadStats, saveGameResult } from './storage.js'
 import { startGame, getState, useCard, attackMob, getDamagePreview, endTurn } from './game.js'
 import { renderHud, renderMobs, renderQueue, renderTriad, onMobClick, animateMobHit, animatePlayerHit } from './ui-board.js'
 import { renderHand, onCardClick } from './ui-cards.js'
@@ -27,6 +28,8 @@ const finishGameIfOver = () => {
     return
   }
 
+  const stats = saveGameResult(state.status === 'won', state.turn)
+  renderStats(stats)
   showResult(state)
 }
 
@@ -38,7 +41,10 @@ const startNewGame = () => {
 
 playButton.addEventListener('click', startNewGame)
 restartButton.addEventListener('click', startNewGame)
-menuButton.addEventListener('click', () => showScreen('menu'))
+menuButton.addEventListener('click', () => {
+  renderStats(loadStats())
+  showScreen('menu')
+})
 rulesButton.addEventListener('click', () => rulesDialog.showModal())
 endTurnButton.addEventListener('click', () => {
   const turnResult = endTurn()
@@ -64,3 +70,4 @@ onMobClick(async (mobId) => {
   finishGameIfOver()
 })
 
+renderStats(loadStats())
