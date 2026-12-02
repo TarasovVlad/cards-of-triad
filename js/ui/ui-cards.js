@@ -14,6 +14,8 @@ const createCardElement = (card, state) => {
   cardElement.dataset.id = card.id
   cardElement.dataset.element = card.element
   cardElement.dataset.type = card.type
+  const artUrl = new URL(`../../assets/cards/${card.art}`, import.meta.url)
+  cardElement.style.setProperty('--card-art', `url("${artUrl.href}")`)
   cardElement.disabled = card.cost > state.energy
   cardElement.classList.toggle('card--selected', card.id === state.selectedCardId)
   cardElement.classList.toggle('card--triad', isTriadMove(state.triadChain, card.element))
