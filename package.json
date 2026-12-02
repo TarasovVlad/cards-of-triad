@@ -1,0 +1,24 @@
+{
+  "name": "cards-of-triad",
+  "version": "1.0.0",
+  "description": "Браузерная карточная игра. Игрок проходит волны мобов: они выходят на стол и атакуют каждый ход, а игрок уничтожает их, разыгрывая карты из руки. Каждая партия случайна.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TarasovVlad/cards-of-triad.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/TarasovVlad/cards-of-triad/issues"
+  },
+  "homepage": "https://github.com/TarasovVlad/cards-of-triad#readme",
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}
