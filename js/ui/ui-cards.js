@@ -1,7 +1,7 @@
-import { elements } from './config.js'
-import { cardTypes } from './cards.js'
-import { createElement } from './dom.js'
-import { isTriadMove } from './rules.js'
+import { elements } from '../data/config.js'
+import { cardTypes } from '../data/cards.js'
+import { createElement } from '../utils/dom.js'
+import { isTriadMove } from '../logic/rules.js'
 
 const handElement = document.querySelector('#hand')
 

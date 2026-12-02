@@ -1,4 +1,4 @@
-import { config, elements } from './config.js'
+import { config, elements } from '../data/config.js'
 
 export const getElementMultiplier = (attackElement, targetElement) => {
   if (elements[attackElement].beats === targetElement) {

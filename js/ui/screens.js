@@ -1,4 +1,4 @@
-import { waves } from './mobs.js'
+import { waves } from '../data/mobs.js'
 
 const activeClass = 'screen--active'
 

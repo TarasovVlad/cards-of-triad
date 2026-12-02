@@ -1,7 +1,7 @@
-import { config } from './config.js'
-import { cards } from './cards.js'
+import { config } from '../data/config.js'
+import { cards } from '../data/cards.js'
 import { createDeck, drawCards, discardCard, discardHand } from './deck.js'
-import { createWave, waves } from './mobs.js'
+import { createWave, waves } from '../data/mobs.js'
 import { calculateDamage, isTriadMove, getNextTriadChain } from './rules.js'
 
 let state = null

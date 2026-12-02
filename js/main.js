@@ -1,8 +1,8 @@
-import { showScreen, showResult, renderStats } from './screens.js'
-import { loadStats, saveGameResult } from './storage.js'
-import { startGame, getState, useCard, attackMob, getDamagePreview, endTurn } from './game.js'
-import { renderHud, renderMobs, renderQueue, renderTriad, onMobClick, animateMobHit, animatePlayerHit } from './ui-board.js'
-import { renderHand, onCardClick } from './ui-cards.js'
+import { showScreen, showResult, renderStats } from './ui/screens.js'
+import { loadStats, saveGameResult } from './save/storage.js'
+import { startGame, getState, useCard, attackMob, getDamagePreview, endTurn } from './logic/game.js'
+import { renderHud, renderMobs, renderQueue, renderTriad, onMobClick, animateMobHit, animatePlayerHit } from './ui/ui-board.js'
+import { renderHand, onCardClick } from './ui/ui-cards.js'
 
 const playButton = document.querySelector('#play-button')
 const restartButton = document.querySelector('#restart-button')

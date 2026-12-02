@@ -1,6 +1,6 @@
-import { config, elements } from './config.js'
-import { waves } from './mobs.js'
-import { createElement, playAnimation } from './dom.js'
+import { config, elements } from '../data/config.js'
+import { waves } from '../data/mobs.js'
+import { createElement, playAnimation } from '../utils/dom.js'
 
 const mobsElement = document.querySelector('#mobs')
 const queueElement = document.querySelector('#mob-queue')
