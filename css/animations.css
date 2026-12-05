@@ -5,7 +5,7 @@
   transform: translateX(0);
   }
   25% {
-  ransform: translateX(-6px);
+  transform: translateX(-6px);
   }
   75% {
   transform: translateX(6px);

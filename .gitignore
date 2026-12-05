@@ -13,3 +13,6 @@ npm-debug.log*
 
 # Локальные секреты
 .env
+
+# Служебные файлы Windows
+*:Zone.Identifier
