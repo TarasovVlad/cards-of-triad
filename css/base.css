@@ -199,3 +199,23 @@ body {
   min-height: 1.5em;
   color: var(--color-text-muted);
 }
+
+/* Фон главного меню */
+body {
+    min-height: 100vh;
+    background-color: #14121c;
+    background-image:
+        linear-gradient(#00000033, #00000033),
+        url("../assets/backgrounds/menu.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Фон игрового поля */
+body:has(#game-screen.screen--active) {
+    background-image:
+        linear-gradient(#00000055, #00000055),
+        url("../assets/backgrounds/arena.webp");
+}
