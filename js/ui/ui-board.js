@@ -36,6 +36,8 @@ const createMobElement = (mob, damagePreview) => {
   mobElement.type = 'button'
   mobElement.dataset.id = mob.id
   mobElement.dataset.element = mob.element
+  const artUrl = new URL(`../../assets/mobs/${mob.art}`, import.meta.url)
+  mobElement.style.setProperty('--mob-art', `url("${artUrl.href}")`)
   mobElement.classList.toggle('mob--boss', Boolean(mob.isBoss))
 
   mobElement.append(

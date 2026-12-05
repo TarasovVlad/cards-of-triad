@@ -271,3 +271,54 @@
   color: white;
   text-shadow: 0 2px 4px black;
 }
+
+
+/* ===== Изображения мобов ===== */
+
+.mob {
+  position: relative;
+  min-height: clamp(130px, 17vw, 220px);
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgb(12 10 20 / 10%) 0%,
+      rgb(12 10 20 / 20%) 35%,
+      rgb(12 10 20 / 95%) 85%
+    ),
+    var(--mob-art);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  justify-content: flex-end;
+}
+
+/* Иконка стихии */
+.mob__element,
+.mob--boss .mob__element {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  background: rgb(12 10 20 / 85%);
+  border: 1px solid rgb(255 255 255 / 15%);
+}
+
+/* Название и характеристики */
+.mob__name,
+.mob__stats {
+  color: white;
+  text-shadow: 0 2px 5px black;
+}
+
+.mob__health-bar {
+  background: rgb(0 0 0 / 80%);
+}
+

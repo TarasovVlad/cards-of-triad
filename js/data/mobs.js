@@ -1,19 +1,19 @@
 const mobTypes = {
-  wolf: { name: 'Волк', element: 'nature', health: 10, attack: 3 },
-  salamander: { name: 'Саламандра', element: 'fire', health: 12, attack: 3 },
-  waterElemental: { name: 'Водный элементаль', element: 'water', health: 11, attack: 3 },
+  wolf: { name: 'Волк', element: 'nature', health: 10, attack: 3, art: 'wolf.webp' },
+  salamander: { name: 'Саламандра', element: 'fire', health: 12, attack: 3, art: 'salamander.webp' },
+  waterElemental: { name: 'Водный элементаль', element: 'water', health: 11, attack: 3, art: 'water-elemental.webp' },
 
-  golem: { name: 'Голем', element: 'nature', health: 22, attack: 2 },
-  slime: { name: 'Слизень', element: 'water', health: 16, attack: 2 },
-  lavaGuard: { name: 'Лавовый страж', element: 'fire', health: 19, attack: 2 },
+  golem: { name: 'Голем', element: 'nature', health: 22, attack: 2, art: 'golem.webp' },
+  slime: { name: 'Слизень', element: 'water', health: 16, attack: 2, art: 'slime.webp' },
+  lavaGuard: { name: 'Лавовый страж', element: 'fire', health: 19, attack: 2, art: 'lava-guard.webp' },
 
-  imp: { name: 'Имп', element: 'fire', health: 6, attack: 5 },
-  siren: { name: 'Сирена', element: 'water', health: 7, attack: 6 },
-  spider: { name: 'Ядовитый паук', element: 'nature', health: 8, attack: 5 },
+  imp: { name: 'Имп', element: 'fire', health: 6, attack: 5, art: 'imp.webp' },
+  siren: { name: 'Сирена', element: 'water', health: 7, attack: 6, art: 'siren.webp' },
+  spider: { name: 'Ядовитый паук', element: 'nature', health: 8, attack: 5, art: 'spider.webp' },
 
-  dragon: { name: 'Огненный дракон', element: 'fire', health: 60, attack: 8, isBoss: true },
-  iceDragon: { name: 'Ледяной дракон', element: 'water', health: 60, attack: 8, isBoss: true },
-  ancientEnt: { name: 'Древний энт', element: 'nature', health: 60, attack: 8, isBoss: true },
+  dragon: { name: 'Огненный дракон', element: 'fire', health: 60, attack: 8, isBoss: true, art: 'fire-dragon.webp' },
+  iceDragon: { name: 'Ледяной дракон', element: 'water', health: 60, attack: 8, isBoss: true, art: 'ice-dragon.webp' },
+  ancientEnt: { name: 'Древний энт', element: 'nature', health: 60, attack: 8, isBoss: true, art: 'ancient-ent.webp' },
 }
 
 const mobGroups = {
